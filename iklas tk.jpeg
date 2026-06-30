@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Huruf A-Z - TK Nurul Ikhlas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #4EA8DE;
+            --secondary: #FDC500;
+            --success: #70E000;
+            --danger: #FF4D6D;
+            --bg: #F0F7F7;
+            --card: #FFFFFF;
+            --text: #2B2D42;
+        }
+
+        [data-theme="dark"] {
+            --bg: #1A1A2E;
+            --card: #16213E;
+            --text: #EAEAEA;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); transition: 0.3s; padding: 20px 5%; }
+
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+        .back-btn { background: var(--danger); color: white; padding: 10px 20px; border-radius: 20px; text-decoration: none; font-weight: 800; box-shadow: 0 4px 0 rgba(0,0,0,0.1); transition: 0.2s; }
+        .title { font-family: 'Fredoka One', cursive; color: var(--primary); font-size: 2rem; text-align: center; flex-grow: 1; }
+
+        .belajar-box { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        @media (max-width: 768px) { .belajar-box { grid-template-columns: 1fr; } }
+
+        .alphabet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-height: 500px; overflow-y: auto; padding-right: 5px; }
+        .alphabet-grid::-webkit-scrollbar { width: 6px; }
+        .alphabet-grid::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* FIX FONT: Mengubah font tombol ke Nunito super bold agar huruf 'a' ada topinya */
+        .letter-btn { background: var(--card); border: 2px solid #e2e8f0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.3rem; padding: 15px 0; border-radius: 15px; cursor: pointer; color: var(--text); transition: 0.2s; box-shadow: 0 4px 0 #e2e8f0; }
+        .letter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 0 #3a8ebf; transform: translateY(2px); }
+
+        .display-card { background: var(--card); border-radius: 30px; padding: 40px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; min-height: 480px; cursor: pointer; }
+        
+        /* FIX FONT: Mengubah font display huruf besar di kartu agar huruf 'a' kecil bertopi */
+        .big-letter { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 5.5rem; color: var(--primary); margin-bottom: 5px; word-spacing: 15px; }
+
+        .category-menu { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; justify-content: center; }
+        .cat-btn { background: var(--bg); border: none; padding: 10px 20px; border-radius: 20px; font-weight: 800; cursor: pointer; color: var(--text); transition: 0.3s; }
+        .cat-btn.active { color: white; }
+        .cat-btn.btn-hewan.active { background: var(--danger); }
+        .cat-btn.btn-buah.active { background: var(--success); }
+        .cat-btn.btn-kendaraan.active { background: var(--secondary); }
+
+        .object-illustration { font-size: 8rem; margin: 15px 0; animation: bounce 0.5s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+        /* FIX FONT: Mengubah font nama benda ke Nunito 900 agar ejaan huruf 'a' di teks (ex: Ayam) juga bertopi */
+        .object-name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 3rem; color: var(--text); }
+        .object-spelling { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.5rem; color: #888; letter-spacing: 3px; margin-top: 10px; }
+        .suara-instruksi { margin-top: 25px; font-size: 1rem; color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+        <h1 class="title">🔤 Belajar Huruf</h1>
+        <button onclick="toggleTheme()" style="background:none; border:none; cursor:pointer; font-size:1.5rem;">🌓</button>
+    </div>
+
+    <div class="belajar-box">
+        <div class="alphabet-grid" id="alphabet-box"></div>
+
+        <div class="display-card" onclick="suaraBenda()">
+            <div class="big-letter" id="view-letter">A a</div>
+            
+            <div class="category-menu" onclick="event.stopPropagation();">
+                <button class="cat-btn btn-hewan active" onclick="setKategori('hewan')">🦁 Hewan</button>
+                <button class="cat-btn btn-buah" onclick="setKategori('buah')">🍎 Buah</button>
+                <button class="cat-btn btn-kendaraan" onclick="setKategori('kendaraan')">🚗 Kendaraan</button>
+            </div>
+
+            <div class="object-illustration" id="view-icon">🐔</div>
+            <div class="object-name" id="view-name">Ayam</div>
+            <div class="object-spelling" id="view-spelling">A-y-a-m</div>
+            
+            <div class="suara-instruksi"><i class="fa-solid fa-volume-high"></i> Klik kartu untuk suara</div>
+        </div>
+    </div>
+
+    <script>
+        const databaseBelajar = {
+            'A': { hewan: ['🐔', 'Ayam', 'A-y-a-m'], buah: ['🍎', 'Apel', 'A-p-e-l'], kendaraan: ['🚀', 'Angkasa', 'A-n-g-k-a-s-a'] },
+            'B': { hewan: ['🐊', 'Buaya', 'B-u-a-y-a'], buah: ['🥔', 'Bengkoang', 'B-e-n-g-k-o-a-n-g'], kendaraan: ['🚌', 'Bus', 'B-u-s'] },
+            'C': { hewan: ['🦎', 'Cicak', 'C-i-c-a-k'], buah: ['🍒', 'Ceri', 'C-e-r-i'], kendaraan: ['🚜', 'Traktor', 'T-r-a-k-t-o-r'] },
+            'D': { hewan: ['🐑', 'Domba', 'D-o-m-b-a'], buah: ['🥔', 'Duku', 'D-u-k-u'], kendaraan: ['🐴 🚃', 'Delman', 'D-e-l-m-a-n'] },
+            'E': { hewan: ['🦅', 'Elang', 'E-l-a-n-g'], buah: ['🍇', 'Elderberry', 'E-l-d-e-r-b-e-r-r-y'], kendaraan: ['🛴', 'E-scooter', 'E-s-c-o-o-t-e-r'] },
+            'F': { hewan: ['🦩', 'Flamingo', 'F-l-a-m-i-n-g-o'], buah: ['🍓', 'Frut', 'F-r-u-t'], kendaraan: ['⛴️', 'Feri', 'F-e-r-i'] },
+            'G': { hewan: ['🐘', 'Gajah', 'G-a-j-a-h'], buah: ['🌾', 'Gandum', 'G-a-n-d-u-m'], kendaraan: ['🛒', 'Gerobak', 'G-a-r-o-b-a-k'] },
+            'H': { hewan: ['🐯', 'Harimau', 'H-a-r-i-m-a-u'], buah: ['🥥', 'Haver', 'H-a-v-e-r'], kendaraan: ['🚁', 'Helikopter', 'H-e-l-i-k-o-p-t-e-r'] },
+            'I': { hewan: ['🐟', 'Ikan', 'I-k-a-n'], buah: ['🍃', 'Iles-iles', 'I-l-e-s--i-l-e-s'], kendaraan: ['🚑', 'Innova', 'I-n-n-o-v-a'] },
+            'J': { hewan: ['🦒', 'Jerapah', 'J-e-r-a-p-a-h'], buah: ['🍊', 'Jeruk', 'J-e-r-u-k'], kendaraan: ['🚙', 'Jeep', 'J-e-e-p'] },
+            'K': { hewan: ['🐱', 'Kucing', 'K-u-c-i-n-g'], buah: ['🥥', 'Kelapa', 'K-e-l-a-p-a'], kendaraan: ['🚗', 'Kereta', 'K-e-r-e-t-a'] },
+            'L': { hewan: ['🐝', 'Lebah', 'L-e-b-a-h'], buah: ['🍋', 'Lemon', 'L-e-m-o-n'], kendaraan: ['🛳️', 'Lori', 'L-o-r-i'] },
+            'M': { hewan: ['🐒', 'Monyet', 'M-o-n-y-e-t'], buah: ['🥭', 'Manggis', 'M-a-n-g-g-i-s'], kendaraan: ['🏍️', 'Motor', 'M-o-t-o-r'] },
+            'N': { hewan: ['🦟', 'Nyamuk', 'N-y-a-m-u-k'], buah: ['🍍', 'Nanas', 'N-a-n-a-s'], kendaraan: ['🏎️', 'Nascar', 'N-a-s-c-a-r'] },
+            'O': { hewan: ['🦧', 'Orangutan', 'O-r-a-n-g-u-t-a-n'], buah: ['🍏', 'Oranye', 'O-r-a-n-y-e'], kendaraan: ['🛺', 'Ojek', 'O-j-e-k'] },
+            'P': { hewan: ['🐼', 'Panda', 'P-a-n-d-a'], buah: ['🍌', 'Pisang', 'P-i-s-a-n-g'], kendaraan: ['✈️', 'Pesawat', 'P-e-s-a-w-a-t'] },
+            'Q': { hewan: ['🐦', 'Quail', 'Q-u-a-i-l'], buah: ['🍐', 'Quini', 'Q-u-i-n-i'], kendaraan: ['🚜', 'Quad', 'Q-u-a-d'] },
+            'R': { hewan: ['🦌', 'Rusa', 'R-u-s-a'], buah: ['🍓', 'Rambutan', 'R-a-m-b-u-t-a-n'], kendaraan: ['🚀', 'Roket', 'R-o-k-e-t'] },
+            'S': { hewan: ['🦁', 'Singa', 'S-i-n-g-a'], buah: ['🍐', 'Sirsak', 'S-i-r-s-a-k'], kendaraan: ['🚲', 'Sepeda', 'S-e-p-e-d-a'] },
+            'T': { hewan: ['🐭', 'Tikus', 'T-i-k-u-s'], buah: ['🍎', 'Tomat', 'T-o-m-a-t'], kendaraan: ['🚕', 'Taxi', 'T-a-x-i'] },
+            'U': { hewan: ['🐍', 'Ular', 'U-l-a-r'], buah: ['🍠', 'Ubi', 'U-b-i'], kendaraan: ['💨', 'Udara', 'U-d-a-r-a'] },
+            'V': { hewan: ['🐍', 'Viper', 'V-i-p-e-r'], buah: ['🌿', 'Vanili', 'V-a-n-i-l-i'], kendaraan: ['🚐', 'Van', 'V-a-n'] },
+            'W': { hewan: ['🐗', 'Walang', 'W-a-l-a-n-g'], buah: ['🥕', 'Wortel', 'W-o-r-t-e-l'], kendaraan: ['🚙', 'Wagon', 'W-a-g-o-n'] },
+            'X': { hewan: ['🐟', 'Xenopus', 'X-e-n-o-p-u-s'], buah: ['🍉', 'Ximenia', 'X-i-m-e-n-i-a'], kendaraan: ['🚗', 'Xenia', 'X-e-n-i-a'] },
+            'Y': { hewan: ['🐂', 'Yak', 'Y-a-k'], buah: ['🍠', 'Yam', 'Y-a-m'], kendaraan: ['⛵', 'Yacht', 'Y-a-c-h-t'] },
+            'Z': { hewan: ['🦓', 'Zebra', 'Z-e-b-r-a'], buah: ['🍈', 'Zaitun', 'Z-a-i-t-u-n'], kendaraan: ['🚘', 'Zenvo', 'Z-e-n-v-o'] }
+        };
+
+        let hurufAktif = 'A';
+        let kategoriAktif = 'hewan';
+
+        const alphabetBox = document.getElementById('alphabet-box');
+        for (let i = 65; i <= 90; i++) {
+            const hurufBesar = String.fromCharCode(i);
+            const hurufKecil = hurufBesar.toLowerCase();
+            const formatHurufBerspasi = hurufBesar + ' ' + hurufKecil; 
+
+            const btn = document.createElement('button');
+            btn.className = `letter-btn ${hurufBesar === 'A' ? 'active' : ''}`;
+            btn.innerText = formatHurufBerspasi;
+            btn.id = `btn-${hurufBesar}`;
+            btn.onclick = () => gantiHuruf(hurufBesar);
+            alphabetBox.appendChild(btn);
+        }
+
+        function gantiHuruf(huruf) {
+            document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-${huruf}`);
+            if(activeBtn) activeBtn.classList.add('active');
+            hurufAktif = huruf;
+            updateDisplay();
+        }
+
+        function setKategori(kategori) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.btn-${kategori}`).classList.add('active');
+            kategoriAktif = kategori;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const data = databaseBelajar[hurufAktif][kategoriAktif];
+            document.getElementById('view-letter').innerText = hurufAktif + ' ' + hurufAktif.toLowerCase();
+            document.getElementById('view-icon').innerText = data[0];
+            document.getElementById('view-name').innerText = data[1];
+            document.getElementById('view-spelling').innerText = data[2];
+        }
+
+        function suaraBenda() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const data = databaseBelajar[hurufAktif][kategoriAktif];
+                const ucapan = new SpeechSynthesisUtterance(`${hurufAktif}... ${data[1]}`);
+                ucapan.lang = 'id-ID';
+                ucapan.rate = 0.8;
+                window.speechSynthesis.speak(ucapan);
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const theme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', theme);
+            localStorage.setItem('tk_theme', theme);
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('tk_theme');
+            if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+            updateDisplay();
+        };
+    </script>
+</body>
+</html>

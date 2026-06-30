@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUD KB Nurul Ikhlas ( NPSN : 69826516) ( NPSN : 69826516)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #12cd2e;
+            --secondary: #FDC500;
+            --success: #0e80b1;
+            --danger: #FF4D6D;
+            --bg: #F0F7F7;
+            --card: #FFFFFF;
+            --text: #2B2D42;
+            --placeholder-bg: #E2E8F0;
+        }
+
+        [data-theme="dark"] {
+            --bg: #1A1A2E;
+            --card: #16213E;
+            --text: #EAEAEA;
+            --placeholder-bg: #2C3A5F;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+        body { background-color: var(--bg); color: var(--text); transition: 0.3s; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--card); padding: 15px 5%; display: flex; flex-direction: column;
+            gap: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .bubble-menu { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .bubble-btn {
+            background: var(--bg); border: none; padding: 8px 18px; border-radius: 25px;
+            font-weight: 800; color: var(--text); cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; gap: 8px; font-size: 0.9rem; box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+        .bubble-btn.active { background: var(--primary); color: white; }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-container-box {
+            width: 50px; height: 50px; border-radius: 10px; border: 2px dashed var(--primary);
+            background: var(--placeholder-bg); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
+        }
+        .logo-preview { width: 100%; height: 100%; object-fit: cover; }
+        .brand-name { font-family: 'Fredoka One', cursive; font-size: 1.5rem; color: var(--primary); }
+
+        /* --- CONTENT --- */
+        .main-wrapper { padding: 30px 5%; max-width: 1200px; margin: 0 auto; }
+        .page-section { display: none; animation: fadeIn 0.5s; }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- BERANDA --- */
+        .banner {
+            background: linear-gradient(135deg, var(--primary), #00D2FF);
+            padding: 50px 20px; border-radius: 40px; color: white; text-align: center; margin-bottom: 30px;
+        }
+        
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 20px; 
+        }
+        @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 500px) { .menu-grid { grid-template-columns: 1fr; } }
+        
+        .menu-link { text-decoration: none; color: inherit; display: block; }
+        
+        .menu-item {
+            background: var(--card); padding: 30px 20px; border-radius: 30px; text-align: center;
+            transition: 0.3s; box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            height: 100%; min-height: 220px; border: 3px solid transparent;
+        }
+        
+        .menu-link:nth-child(1):hover .menu-item { transform: scale(1.05); border-color: var(--primary); }
+        .menu-link:nth-child(2):hover .menu-item { transform: scale(1.05); border-color: var(--secondary); }
+        .menu-link:nth-child(3):hover .menu-item { transform: scale(1.05); border-color: var(--success); }
+        .menu-link:nth-child(4):hover .menu-item { transform: scale(1.05); border-color: var(--danger); }
+
+        .menu-icon-box { font-size: 4rem; margin-bottom: 15px; transition: 0.3s; }
+        .menu-link:hover .menu-icon-box { transform: scale(1.1); }
+        .menu-item h3 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin-top: 5px; }
+
+        /* --- PROFIL --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px;
+        }
+        @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } }
+        
+        .gallery-box {
+            aspect-ratio: 4/3; background: var(--placeholder-bg); border-radius: 20px;
+            border: 3px dashed var(--primary); overflow: hidden; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .gallery-box img { width: 100%; height: 100%; object-fit: cover; }
+        .gallery-box span { position: absolute; font-size: 0.8rem; font-weight: 800; color: var(--primary); text-align: center; padding: 10px; z-index: 1; }
+
+        .profile-card { background: var(--card); padding: 30px; border-radius: 30px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .section-title { font-family: 'Fredoka One'; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+
+        .facility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; }
+        .facility-item { background: var(--bg); padding: 15px; border-radius: 20px; text-align: center; transition: 0.3s; }
+        .facility-item i { font-size: 1.5rem; color: var(--secondary); margin-bottom: 10px; display: block; }
+        .facility-item p { font-weight: 800; font-size: 0.85rem; }
+
+        .info-pill { display: inline-block; background: var(--primary); color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem; margin-bottom: 10px; font-weight: bold; }
+
+        .layout-split { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        @media (max-width: 800px) { .layout-split { grid-template-columns: 1fr; } }
+
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-top">
+            <div class="logo-area">
+                <label for="logo-upload" class="logo-container-box" title="Klik ganti logo">
+                    <i class="fa-solid fa-mosque" id="logo-icon" style="color:var(--primary); display:none;"></i>
+                    <img src="ChatGPT_Image_18_Mei_2026__18.53.23-removebg-preview.png" id="display-logo" class="logo-preview">
+                </label>
+                <input type="file" id="logo-upload" accept="image/*" onchange="handleImage(this, 'display-logo', 'logo-icon', 'tk_logo')">
+                <span class="brand-name">PAUD KB Nurul Ikhlas ( NPSN : 69826516)</span>
+            </div>
+            <button onclick="toggleTheme()" style="background:none; border:none; cursor:pointer; font-size:1.5rem;">🌓</button>
+        </div>
+
+        <div class="bubble-menu">
+            <button class="bubble-btn active" onclick="showPage('home', this)"><i class="fa-solid fa-house"></i> Beranda</button>
+            <button class="bubble-btn" onclick="showPage('profil', this)"><i class="fa-solid fa-school"></i> Profil Sekolah</button>
+            <button class="bubble-btn" onclick="showPage('kontak', this)"><i class="fa-solid fa-phone"></i> Kontak</button>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <section id="home" class="page-section active">
+            <div class="banner">
+                <h1>Halo, Sahabat Kecil  PAUD KB Nurul Ikhlas</h1>
+                <p>Tempat yang menyenangkan untuk mengenal huruf, angka, membaca, dan berbagai kegiatan edukatif lainnya. Mari belajar sambil bermain agar anak-anak tumbuh menjadi generasi yang cerdas, kreatif, dan percaya diri.</p>
+            </div>
+            
+            <div class="menu-grid">
+                <a href="huruf.html" class="menu-link">
+                    <div class="menu-item" style="color: var(--primary);">
+                        <div class="menu-icon-box"><i class="fa-solid fa-arrow-up-a-z"></i></div>
+                        <h3>Huruf A-Z</h3>
+                    </div>
+                </a>
+                <a href="angka.html" class="menu-link">
+                    <div class="menu-item" style="color: var(--secondary);">
+                        <div class="menu-icon-box"><i class="fa-solid fa-calculator"></i></div>
+                        <h3>Angka dan Berhitung</h3>
+                    </div>
+                </a>
+                <a href="membaca.html" class="menu-link">
+                    <div class="menu-item" style="color: var(--success);">
+                        <div class="menu-icon-box"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <h3>Membaca</h3>
+                    </div>
+                </a>
+                <a href="mewarnai.html" class="menu-link">
+                    <div class="menu-item" style="color: var(--danger);">
+                        <div class="menu-icon-box"><i class="fa-solid fa-paint-roller"></i></div>
+                        <h3>Mewarnai</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="profil" class="page-section">
+            <h2 class="section-title"><i class="fa-solid fa-images"></i> Galeri Sekolah  PAUD KB Nurul Ikhlas</h2>
+            <div class="gallery-grid">
+                <label class="gallery-box">
+                    <input type="file" accept="image/*" onchange="handleImage(this, 'img-gal-1', 'txt-gal-1', 'gal_1')">
+                    <span id="txt-gal-1" style="display: none;"><i class="fa-solid fa-plus"></i><br>Foto Gedung</span>
+                    <img src="nurul iklas.jpeg" id="img-gal-1">
+                </label>
+                <label class="gallery-box">
+                    <input type="file" accept="image/*" onchange="handleImage(this, 'img-gal-2', 'txt-gal-2', 'gal_2')">
+                    <span id="txt-gal-2" style="display: none;"><i class="fa-solid fa-plus"></i><br>Foto Kelas</span>
+                    <img src="tk paud.jpeg" id="img-gal-2">
+                </label>
+                <label class="gallery-box">
+                    <input type="file" accept="image/*" onchange="handleImage(this, 'img-gal-3', 'txt-gal-3', 'gal_3')">
+                    <span id="txt-gal-3" style="display: none;"><i class="fa-solid fa-plus"></i><br>Foto Bermain</span>
+                    <img src="iklas tk.jpeg" id="img-gal-3">
+                </label>
+            </div>
+
+            <div class="layout-split">
+                <div>
+                    <div class="profile-card">
+                        <h2 class="section-title"><i class="fa-solid fa-star"></i> Visi & Misi</h2>
+                        <p style="margin-bottom: 15px;"><b>Visi:</b>"Membentuk peserta didik yang berakhlak mulia, kreatif, dan cinta tanah air melalui pengalaman belajar yang bermakna dan reflektif sejak usia dini."</p>
+                        <p><b>Misi:</b><br>1.Menanamkan pendidikan agama sejak dini.<br>2.Melaksanakan pembelajaran berbasis digital secara kontekstual.<br>3.Memberikan pembelajaran dengan penuh cinta.</p>
+                    </div>
+                    <div class="profile-card">
+                        <h2 class="section-title"><i class="fa-solid fa-couch"></i> Fasilitas Kami</h2>
+                        <div class="facility-grid">
+                            <div class="facility-item"><i class="fa-solid fa-mosque"></i><p>Musholla</p></div>
+                            <div class="facility-item"><i class="fa-solid fa-child-reaching"></i><p>Playground</p></div>
+                            <div class="facility-item"><i class="fa-solid fa-book"></i><p>Perpustakaan</p></div>
+                            <div class="facility-item"><i class="fa-solid fa-wifi"></i><p>Area WIFI</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="profile-card" style="text-align: center; border: 2px solid var(--success);">
+    <span class="info-pill">Guru PAUD KB Nurul Ikhlas</span>
+    <ul style="list-style: none; padding: 0; margin: 15px auto 0 auto; text-align: left; max-width: 200px; font-size: 0.9rem; line-height: 1.8;">
+        <li>1. Rizka Nurafiana</li>
+        <li>2. Siti Nur Aliyah</li>
+        <li>3. Nuredah</li>
+        <li>4. Silvi Maulida</li>
+        <li>5. Siti Nurbaiti</li>
+        <li>6. UMI Siti Alawiah</li>
+    </ul>
+</div>>
+                    <div class="profile-card">
+                        <h2 class="section-title" style="font-size: 1rem;"><i class="fa-solid fa-clock"></i> Jam Sekolah</h2>
+                        <p style="font-size: 0.9rem;">Senin - Kamis:<br>07.15 - 12.00  WIB</p>
+                        <hr style="margin: 10px 0; opacity: 0.2;">
+                        <p style="font-size: 0.9rem;">Jumat:<br>07.15-10.30 WIB</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="page-section">
+    <div class="profile-card" style="max-width: 600px; margin: 0 auto; padding: 40px 30px;">
+        <h2 class="section-title" style="justify-content: center; margin-bottom: 30px; font-size: 1.8rem;">
+            <i class="fa-solid fa-paper-plane" style="color: var(--primary);"></i> HUBUNGI KAMI
+        </h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 450px; margin: 0 auto;">
+            
+            <div style="display: flex; align-items: flex-start; gap: 15px; text-align: left;">
+                <div style="background: var(--bg); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-map-location-dot" style="color: var(--primary); font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                    <strong style="display: block; color: var(--primary); margin-bottom: 2px; font-size: 0.9rem;">ALAMAT</strong>
+                    <span style="font-size: 0.95rem; line-height: 1.5; color: var(--text);">JL. Raya Pondok Petir Rt.003/001 Kel. Pondok Petir Kec. Bojongsari Kota Depok</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 15px; text-align: left;">
+                <div style="background: var(--bg); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-phone-volume" style="color: var(--success); font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                    <strong style="display: block; color: var(--success); margin-bottom: 2px; font-size: 0.9rem;">TELEPON / WA</strong>
+                    <span style="font-size: 0.95rem; color: var(--text);">IBU RIZKA (0838-1533-5005)</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 15px; text-align: left;">
+                <div style="background: var(--bg); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-envelope" style="color: var(--danger); font-size: 1.2rem;"></i>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px; max-width: 320px;">
+    <!-- Tombol Email -->
+    <a href="mailto:nurulikhlas648@gmail.com" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--card); border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; text-decoration: none; transition: 0.2s;">
+        <i class="fa-solid fa-envelope" style="color: var(--danger); font-size: 1.2rem;"></i>
+        <div style="text-align: left;">
+            <strong style="display: block; color: var(--danger); font-size: 0.8rem;">EMAIL SEKOLAH</strong>
+            <span style="font-size: 0.9rem; color: var(--text);">nurulikhlas648@gmail.com</span>
+        </div>
+    </a>
+
+    <!-- Tombol Instagram -->
+    <a href="https://instagram.com/paudkb_nurulikhlas" target="_blank" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--card); border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; text-decoration: none; transition: 0.2s;">
+        <i class="fa-brands fa-instagram" style="color: #E1306C; font-size: 1.2rem;"></i>
+        <div style="text-align: left;">
+            <strong style="display: block; color: #E1306C; font-size: 0.8rem;">INSTAGRAM</strong>
+            <span style="font-size: 0.9rem; color: var(--text);">@paudkb_nurulikhlas</span>
+        </div>
+    </a>
+</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <script>
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.bubble-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function handleImage(input, imgId, hideId, storageKey) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(imgId);
+                    const hide = document.getElementById(hideId);
+                    img.src = e.target.result;
+                    if(hide) hide.style.display = 'none';
+                    localStorage.setItem(storageKey, e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const theme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', theme);
+            localStorage.setItem('tk_theme', theme);
+        }
+
+        window.onload = () => {
+            loadSavedImage('tk_logo', 'display-logo', 'logo-icon');
+            loadSavedImage('gal_1', 'img-gal-1', 'txt-gal-1');
+            loadSavedImage('gal_2', 'img-gal-2', 'txt-gal-2');
+            loadSavedImage('gal_3', 'img-gal-3', 'txt-gal-3');
+
+            const savedTheme = localStorage.getItem('tk_theme');
+            if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+        };
+
+        function loadSavedImage(key, imgId, hideId) {
+            const data = localStorage.getItem(key);
+            if (data) {
+                const img = document.getElementById(imgId);
+                const hide = document.getElementById(hideId);
+                img.src = data;
+                if(hide) hide.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
